@@ -1,0 +1,8 @@
+# Kopiere diese Datei zu .deploy.conf und trage deine Werte ein.
+#   cp .deploy.conf.example .deploy.conf
+
+# SSH-Ziel: Benutzer@Server-IP (oder Hostname)
+SERVER="root@DEINE-SERVER-IP"
+
+# Zielordner auf dem Server (Standard passt für die Anleitung)
+REMOTE_DIR="/opt/nachlass"

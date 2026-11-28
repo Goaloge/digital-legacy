@@ -1,0 +1,37 @@
+<div class="row-between">
+  <h1>Hinterbliebene</h1>
+  <a class="btn" href="/empfaenger/neu">+ Neue Person</a>
+</div>
+<p class="muted">Personen, die im Ernstfall benachrichtigt werden und ihre zugeordneten Daten erhalten.</p>
+
+<% if (recipients.length === 0) { %>
+  <div class="card muted">Noch keine Hinterbliebenen angelegt.</div>
+<% } else { %>
+  <table>
+    <thead><tr><th>Name</th><th>E-Mail</th><th>Beziehung</th><th>Einträge</th><th></th></tr></thead>
+    <tbody>
+      <% recipients.forEach(function(r){ %>
+        <tr>
+          <td>
+            <a href="/empfaenger/<%= r.id %>"><%= r.name %></a>
+            <% if (r.is_minor) { %><span class="pill" style="background:#fff6e0;color:#6b4d17">minderjährig</span><% } %>
+            <% if (r.guardian_name) { %><br><span class="muted" style="font-size:.8rem">Vertreter: <%= r.guardian_name %></span><% } %>
+          </td>
+          <td><%= r.email || '–' %></td>
+          <td><%= r.relation || '–' %></td>
+          <td><%= r.entry_count %></td>
+          <td class="center" style="white-space:nowrap">
+            <a href="/empfaenger/<%= r.id %>">bearbeiten</a>
+            <% if (r.entry_count > 0) { %>
+              &nbsp;·&nbsp;<a href="/vorschau/<%= r.id %>" target="_blank">👁️ Vorschau</a>
+            <% } %>
+            &nbsp;·&nbsp;
+            <form action="/empfaenger/<%= r.id %>/loeschen" method="post" class="inline" onsubmit="return confirm('Diese Person entfernen?')">
+              <button class="link">entfernen</button>
+            </form>
+          </td>
+        </tr>
+      <% }); %>
+    </tbody>
+  </table>
+<% } %>

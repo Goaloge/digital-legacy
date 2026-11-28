@@ -1,0 +1,9 @@
+<div class="auth-wrap">
+  <h1>Anmelden</h1>
+  <% if (error) { %><div class="alert"><%= error %></div><% } %>
+  <form action="/login" method="post" class="card">
+    <label for="password">Passwort</label>
+    <input type="password" id="password" name="password" autofocus required>
+    <div style="margin-top:1rem"><button type="submit">Anmelden</button></div>
+  </form>
+</div>

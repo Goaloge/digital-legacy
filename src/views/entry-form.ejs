@@ -1,0 +1,72 @@
+<h1><%= entry ? 'Eintrag bearbeiten' : 'Neuer Eintrag' %></h1>
+
+<% if (files && files.length) { %>
+  <div class="card">
+    <h2 style="margin-top:0">Vorhandene Dateien</h2>
+    <ul>
+      <% files.forEach(function(f){ %>
+        <li>
+          <%= f.filename %> <span class="muted">(<%= Math.round(f.size/1024) %> KB)</span>
+          <form action="/dateien/<%= f.id %>/loeschen" method="post" class="inline" onsubmit="return confirm('Datei wirklich löschen?')">
+            <button class="link">entfernen</button>
+          </form>
+        </li>
+      <% }); %>
+    </ul>
+    <p class="hint">Zum Austauschen: hier entfernen, dann unten im Formular eine neue Datei anhängen und speichern.</p>
+  </div>
+<% } %>
+
+<form action="/eintraege/speichern" method="post" enctype="multipart/form-data" class="card">
+  <% if (entry) { %><input type="hidden" name="id" value="<%= entry.id %>"><% } %>
+
+  <label for="category">Kategorie</label>
+  <select id="category" name="category">
+    <% Object.entries(categories).forEach(function(pair){ %>
+      <option value="<%= pair[0] %>" <%= entry && entry.category===pair[0] ? 'selected' : '' %>><%= pair[1] %></option>
+    <% }); %>
+  </select>
+
+  <label for="title">Titel / Bezeichnung</label>
+  <input type="text" id="title" name="title" value="<%= entry ? entry.title : '' %>" placeholder="z. B. E-Mail-Konto GMX" required>
+
+  <div class="field-row">
+    <div>
+      <label for="username">Benutzername</label>
+      <input type="text" id="username" name="username" value="<%= username %>" autocomplete="off" placeholder="z. B. michael@gmx.de">
+    </div>
+    <div>
+      <label for="password">Passwort</label>
+      <input type="text" id="password" name="password" value="<%= password %>" autocomplete="off" placeholder="Passwort">
+    </div>
+  </div>
+  <p class="hint">Beide Felder sind optional und werden verschlüsselt gespeichert.</p>
+
+  <label for="secret">Weitere Notizen / Hinweise (optional)</label>
+  <textarea id="secret" name="secret" placeholder="z. B. PIN, Sicherheitsfragen, Hinweise …"><%= secret %></textarea>
+  <p class="hint">Wird ebenfalls verschlüsselt gespeichert.</p>
+
+  <label for="links">Links (optional, ein Link pro Zeile)</label>
+  <textarea id="links" name="links" style="min-height:80px" placeholder="https://www.gmx.net&#10;https://mein-verein.de/login"><%= links %></textarea>
+  <p class="hint">Diese Links kann der Hinterbliebene später direkt anklicken. Wird ebenfalls verschlüsselt gespeichert.</p>
+
+  <label>An welche Hinterbliebenen soll dieser Eintrag gehen?</label>
+  <% if (recipients.length === 0) { %>
+    <p class="hint">Noch keine Hinterbliebenen angelegt. <a href="/empfaenger">Jetzt anlegen</a>.</p>
+  <% } else { %>
+    <div class="checks">
+      <% recipients.forEach(function(r){ %>
+        <label><input type="checkbox" name="recipients" value="<%= r.id %>" <%= assigned.indexOf(r.id)>=0 ? 'checked' : '' %>> <%= r.name %></label>
+      <% }); %>
+    </div>
+  <% } %>
+
+  <label for="file">Datei anhängen (optional, mehrere möglich)</label>
+  <input type="file" id="file" name="file" multiple>
+  <p class="hint">Dateien werden verschlüsselt abgelegt (max. 20 MB pro Datei).</p>
+
+  <div style="margin-top:1.2rem; display:flex; gap:.6rem">
+    <button type="submit">Speichern</button>
+    <a class="btn btn-secondary" href="/eintraege">Abbrechen</a>
+  </div>
+</form>

@@ -1,0 +1,33 @@
+<h1><%= bequestId ? 'Gegenstand bearbeiten' : 'Neuer Gegenstand' %></h1>
+
+<form action="/gegenstaende/speichern" method="post" class="card">
+  <% if (bequestId) { %><input type="hidden" name="id" value="<%= bequestId %>"><% } %>
+
+  <label for="name">Bezeichnung</label>
+  <input type="text" id="name" name="name" value="<%= bequest.name %>" placeholder="z. B. Armbanduhr des Großvaters" required>
+
+  <label for="description">Beschreibung (zur Erkennung)</label>
+  <textarea id="description" name="description" style="min-height:70px" placeholder="Merkmale, Aussehen, Seriennummer …"><%= bequest.description %></textarea>
+
+  <label for="location">Aufbewahrungsort</label>
+  <input type="text" id="location" name="location" value="<%= bequest.location %>" placeholder="z. B. Schlafzimmer, oberste Schublade">
+
+  <label for="note">Persönliche Notiz / Begründung (optional)</label>
+  <textarea id="note" name="note" style="min-height:80px" placeholder="z. B. Weil du sie immer bewundert hast."><%= bequest.note %></textarea>
+
+  <label>Wer soll diesen Gegenstand erhalten?</label>
+  <% if (recipients.length === 0) { %>
+    <p class="hint">Noch keine Hinterbliebenen angelegt. <a href="/empfaenger">Jetzt anlegen</a>.</p>
+  <% } else { %>
+    <div class="checks">
+      <% recipients.forEach(function(r){ %>
+        <label><input type="checkbox" name="recipients" value="<%= r.id %>" <%= assigned.indexOf(r.id)>=0 ? 'checked' : '' %>> <%= r.name %></label>
+      <% }); %>
+    </div>
+  <% } %>
+
+  <div style="margin-top:1.2rem; display:flex; gap:.6rem">
+    <button type="submit">Speichern</button>
+    <a class="btn btn-secondary" href="/gegenstaende">Abbrechen</a>
+  </div>
+</form>

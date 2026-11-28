@@ -1,0 +1,81 @@
+<div class="row-between">
+  <h1>Einträge</h1>
+  <div style="display:flex; gap:.6rem">
+    <a class="btn btn-secondary" href="/kategorien">Kategorien verwalten</a>
+    <a class="btn" href="/eintraege/neu">+ Neuer Eintrag</a>
+  </div>
+</div>
+
+<% if (entries.length === 0) { %>
+  <div class="card muted">Noch keine Einträge. Lege deinen ersten an.</div>
+<% } else { %>
+
+  <%
+    // Nur Kategorien anbieten, die auch tatsächlich vorkommen.
+    var present = [];
+    entries.forEach(function(e){ if (present.indexOf(e.category) < 0) present.push(e.category); });
+  %>
+
+  <div class="filter-bar">
+    <input type="search" id="entry-search" placeholder="🔍 Suche nach Titel oder Empfänger …" autocomplete="off">
+    <select id="entry-filter">
+      <option value="">Alle Kategorien</option>
+      <% present.forEach(function(cat){ %>
+        <option value="<%= cat %>"><%= categories[cat] || cat %></option>
+      <% }); %>
+    </select>
+  </div>
+
+  <table id="entry-table">
+    <thead><tr><th>Titel</th><th>Kategorie</th><th>Geht an</th><th></th></tr></thead>
+    <tbody>
+      <% entries.forEach(function(e){ %>
+        <% var names = recByEntry.filter(function(r){return r.entry_id===e.id;}); %>
+        <% var search = (e.title + ' ' + (categories[e.category]||e.category) + ' ' + names.map(function(n){return n.name;}).join(' ')).toLowerCase(); %>
+        <tr class="entry-row" data-category="<%= e.category %>" data-search="<%= search.replace(/"/g,'&quot;') %>">
+          <td><a href="/eintraege/<%= e.id %>"><%= e.title %></a></td>
+          <td><span class="pill cat"><%= categories[e.category] || e.category %></span></td>
+          <td>
+            <% if (names.length === 0) { %>
+              <span class="pill" style="background:#f7e4dc;color:#7a3418">niemand</span>
+            <% } else { names.forEach(function(n){ %><span class="pill"><%= n.name %></span><% }); } %>
+          </td>
+          <td class="center">
+            <form action="/eintraege/<%= e.id %>/loeschen" method="post" class="inline" onsubmit="return confirm('Diesen Eintrag wirklich löschen?')">
+              <button class="link">löschen</button>
+            </form>
+          </td>
+        </tr>
+      <% }); %>
+      <tr id="no-results" hidden><td colspan="4" class="muted" style="text-align:center; padding:1.2rem">Keine Einträge gefunden.</td></tr>
+    </tbody>
+  </table>
+  <p class="hint" id="entry-count"></p>
+
+  <script>
+    (function(){
+      var search = document.getElementById('entry-search');
+      var filter = document.getElementById('entry-filter');
+      var rows = Array.prototype.slice.call(document.querySelectorAll('.entry-row'));
+      var noResults = document.getElementById('no-results');
+      var count = document.getElementById('entry-count');
+      function apply(){
+        var q = search.value.trim().toLowerCase();
+        var cat = filter.value;
+        var visible = 0;
+        rows.forEach(function(row){
+          var okCat = !cat || row.getAttribute('data-category') === cat;
+          var okQ = !q || row.getAttribute('data-search').indexOf(q) >= 0;
+          var show = okCat && okQ;
+          row.hidden = !show;
+          if (show) visible++;
+        });
+        noResults.hidden = visible !== 0;
+        count.textContent = visible + ' von ' + rows.length + ' Einträgen';
+      }
+      search.addEventListener('input', apply);
+      filter.addEventListener('change', apply);
+      apply();
+    })();
+  </script>
+<% } %>

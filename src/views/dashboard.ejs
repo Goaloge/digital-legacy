@@ -1,0 +1,39 @@
+<div class="row-between">
+  <h1>Übersicht</h1>
+  <form action="/checkin" method="post"><button type="submit">✓ Ich lebe noch</button></form>
+</div>
+
+<% if (state.stage >= 4) { %>
+  <div class="alert"><strong>Freigegeben.</strong> Die Daten wurden am <%= state.released_at %> an die Hinterbliebenen freigegeben.</div>
+<% } else if (state.paused) { %>
+  <div class="flash">Der Totmannschalter ist <strong>pausiert</strong>.</div>
+<% } %>
+
+<div class="grid">
+  <div class="card stat"><div class="num"><%= entryCount %></div><div class="lbl">Einträge</div></div>
+  <div class="card stat"><div class="num"><%= recipientCount %></div><div class="lbl">Hinterbliebene</div></div>
+  <div class="card stat">
+    <div class="num"><%= days %></div><div class="lbl">Tage ohne Bestätigung</div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="row-between">
+    <div>
+      <h2 style="margin-top:0">Totmannschalter</h2>
+      <% if (state.stage === 0) { %>
+        <p class="status-ok">● Aktiv – alles in Ordnung</p>
+      <% } else if (state.stage < 4) { %>
+        <p class="status-warn">▲ Warnstufe <%= state.stage %> – bitte bestätigen</p>
+      <% } else { %>
+        <p class="status-released">■ Freigegeben</p>
+      <% } %>
+      <p class="muted">Nächste Erinnerung nach <%= cfg.CHECKIN_INTERVAL_DAYS %> Tagen, Freigabe nach <%= cfg.RELEASE_DAYS + cfg.CHECKIN_INTERVAL_DAYS %> Tagen ohne Bestätigung.</p>
+    </div>
+    <a class="btn btn-secondary" href="/schalter">Einstellungen</a>
+  </div>
+</div>
+
+<% if (unassigned > 0) { %>
+  <div class="alert"><strong><%= unassigned %></strong> Eintrag/Einträge sind noch <strong>keinem Hinterbliebenen</strong> zugeordnet – diese würden bei einer Freigabe niemanden erreichen. <a href="/eintraege">Jetzt zuordnen</a></div>
+<% } %>

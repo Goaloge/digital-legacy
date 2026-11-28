@@ -1,0 +1,45 @@
+<div class="row-between">
+  <h1>Kategorien</h1>
+  <a class="btn btn-secondary" href="/eintraege">Zurück zu Einträgen</a>
+</div>
+<% if (flash) { %><div class="flash"><%= flash %></div><% } %>
+<% if (error) { %><div class="alert"><%= error %></div><% } %>
+
+<div class="card">
+  <h2 style="margin-top:0">Neue Kategorie</h2>
+  <form action="/kategorien/neu" method="post" style="display:flex; gap:.6rem; flex-wrap:wrap; align-items:flex-end">
+    <div style="flex:1 1 260px">
+      <label for="label">Bezeichnung</label>
+      <input type="text" id="label" name="label" placeholder="z. B. Kryptowährungen" required>
+    </div>
+    <button type="submit">Hinzufügen</button>
+  </form>
+</div>
+
+<table>
+  <thead><tr><th>Kategorie</th><th>Typ</th><th>Verwendet</th><th></th></tr></thead>
+  <tbody>
+    <% categories.forEach(function(c){ %>
+      <tr>
+        <td>
+          <form action="/kategorien/<%= c.key %>/umbenennen" method="post" style="display:flex; gap:.4rem; align-items:center">
+            <input type="text" name="label" value="<%= c.label %>" style="max-width:260px">
+            <button class="btn-secondary" type="submit" style="padding:.35rem .7rem">Speichern</button>
+          </form>
+        </td>
+        <td><% if (c.builtin) { %><span class="pill">Standard</span><% } else { %><span class="pill cat">Eigene</span><% } %></td>
+        <td><%= c.count %></td>
+        <td class="center">
+          <% if (!c.builtin && c.count === 0) { %>
+            <form action="/kategorien/<%= c.key %>/loeschen" method="post" class="inline" onsubmit="return confirm('Diese Kategorie löschen?')">
+              <button class="link">löschen</button>
+            </form>
+          <% } else { %>
+            <span class="muted" style="font-size:.8rem">–</span>
+          <% } %>
+        </td>
+      </tr>
+    <% }); %>
+  </tbody>
+</table>
+<p class="hint">Standard-Kategorien lassen sich umbenennen, aber nicht löschen. Eigene Kategorien kannst du löschen, sobald sie von keinem Eintrag mehr verwendet werden.</p>

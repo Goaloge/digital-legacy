@@ -1,0 +1,15 @@
+<div class="auth-wrap">
+  <h1>Ersteinrichtung</h1>
+  <p class="muted">Lege deinen Eigentümer-Zugang an. Dieses Passwort schützt alle hinterlegten Daten.</p>
+  <% if (error) { %><div class="alert"><%= error %></div><% } %>
+  <form action="/setup" method="post" class="card">
+    <label for="email">Deine E-Mail (für Erinnerungen des Totmannschalters)</label>
+    <input type="email" id="email" name="email" required>
+    <label for="password">Passwort (mind. 10 Zeichen)</label>
+    <input type="password" id="password" name="password" required>
+    <label for="password2">Passwort wiederholen</label>
+    <input type="password" id="password2" name="password2" required>
+    <p class="hint">Wichtig: Verwahre dieses Passwort sicher. Ohne es kommst du selbst nicht mehr an die Verwaltung.</p>
+    <div style="margin-top:1rem"><button type="submit">Einrichten &amp; anmelden</button></div>
+  </form>
+</div>

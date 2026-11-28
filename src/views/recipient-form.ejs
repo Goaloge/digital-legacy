@@ -1,0 +1,62 @@
+<%
+  var r = recipient || {};
+  function val(k){ return r[k] != null ? r[k] : ''; }
+  var minor = r.is_minor == 1 || r.is_minor === 'on' || r.is_minor === '1' || r.is_minor === true;
+%>
+<h1><%= r.id ? 'Person bearbeiten' : 'Neue Person' %></h1>
+<% if (error) { %><div class="alert"><%= error %></div><% } %>
+
+<form action="/empfaenger/speichern" method="post" class="card">
+  <% if (r.id) { %><input type="hidden" name="id" value="<%= r.id %>"><% } %>
+
+  <label for="name">Name</label>
+  <input type="text" id="name" name="name" value="<%= val('name') %>" required>
+
+  <div class="field-row">
+    <div>
+      <label for="email">E-Mail</label>
+      <input type="email" id="email" name="email" value="<%= val('email') %>">
+    </div>
+    <div>
+      <label for="relation">Beziehung</label>
+      <input type="text" id="relation" name="relation" value="<%= val('relation') %>" placeholder="z. B. Sohn, Tochter, Ehefrau">
+    </div>
+  </div>
+
+  <div class="field-row">
+    <div>
+      <label for="phone">Telefon (Mobil)</label>
+      <input type="text" id="phone" name="phone" value="<%= val('phone') %>">
+    </div>
+    <div>
+      <label for="phone2">Telefon (Festnetz)</label>
+      <input type="text" id="phone2" name="phone2" value="<%= val('phone2') %>">
+    </div>
+  </div>
+
+  <label for="address">Anschrift</label>
+  <textarea id="address" name="address" style="min-height:70px" placeholder="Straße, PLZ Ort"><%= val('address') %></textarea>
+
+  <div class="card" style="background:var(--bg); margin-top:1rem">
+    <label class="checks" style="margin:0"><input type="checkbox" name="is_minor" <%= minor ? 'checked' : '' %>> Diese Person ist <strong>minderjährig</strong></label>
+    <p class="hint">Für Minderjährige (oder wenn jemand nicht selbst handeln kann) einen Bevollmächtigten / gesetzlichen Vertreter hinterlegen. Die Freigabe-Benachrichtigung geht dann auch an dessen E-Mail.</p>
+
+    <label for="guardian_name">Bevollmächtigter / gesetzlicher Vertreter</label>
+    <input type="text" id="guardian_name" name="guardian_name" value="<%= val('guardian_name') %>" placeholder="Name">
+    <div class="field-row">
+      <div>
+        <label for="guardian_email">E-Mail des Bevollmächtigten</label>
+        <input type="email" id="guardian_email" name="guardian_email" value="<%= val('guardian_email') %>">
+      </div>
+      <div>
+        <label for="guardian_phone">Telefon des Bevollmächtigten</label>
+        <input type="text" id="guardian_phone" name="guardian_phone" value="<%= val('guardian_phone') %>">
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:1.2rem; display:flex; gap:.6rem">
+    <button type="submit">Speichern</button>
+    <a class="btn btn-secondary" href="/empfaenger">Abbrechen</a>
+  </div>
+</form>

@@ -1,0 +1,97 @@
+<h1>Einstellungen</h1>
+<% if (flash) { %><div class="flash"><%= flash %></div><% } %>
+
+<p class="muted">Passe an, wie deine Anwendung und die versendeten E-Mails auftreten.</p>
+
+<form action="/einstellungen" method="post" class="card">
+  <h2 style="margin-top:0">Bezeichnung</h2>
+  <label for="brand_name">Name der Anwendung (Kopfzeile)</label>
+  <input type="text" id="brand_name" name="brand_name" value="<%= settings.brand_name %>">
+  <p class="hint">Erscheint oben in der Menüleiste.</p>
+
+  <h2>E-Mail-Briefkopf</h2>
+  <label for="mail_from_name">Absender-Anzeigename</label>
+  <input type="text" id="mail_from_name" name="mail_from_name" value="<%= settings.mail_from_name %>">
+  <p class="hint">So erscheint der Absender im Postfach. Die E-Mail-Adresse selbst (<span class="mono"><%= mailAddr %></span>) wird in der <code>.env</code> festgelegt.</p>
+
+  <label for="mail_greeting">Briefkopf / Einleitungszeile (optional)</label>
+  <input type="text" id="mail_greeting" name="mail_greeting" value="<%= settings.mail_greeting %>" placeholder="z. B. Nachlass der Familie Braun">
+  <p class="hint">Wird bei der Freigabe ganz oben in der E-Mail an die Hinterbliebenen vorangestellt.</p>
+
+  <label for="mail_footer">Fußzeile / Signatur</label>
+  <textarea id="mail_footer" name="mail_footer" style="min-height:80px"><%= settings.mail_footer %></textarea>
+  <p class="hint">Wird unter jede versendete E-Mail gesetzt.</p>
+
+  <h2>Freigabe-E-Mail (Text an die Hinterbliebenen)</h2>
+  <label for="release_subject">Betreff</label>
+  <input type="text" id="release_subject" name="release_subject" value="<%= settings.release_subject %>">
+
+  <label for="release_body">Nachrichtentext</label>
+  <textarea id="release_body" name="release_body" style="min-height:200px"><%= settings.release_body %></textarea>
+  <p class="hint">
+    Platzhalter (werden beim Versand ersetzt):
+    <span class="mono">{name}</span> = Name des Hinterbliebenen,
+    <span class="mono">{link}</span> = persönlicher Zugangslink,
+    <span class="mono">{gueltig_bis}</span> = Ablaufdatum.
+    Briefkopf und Fußzeile (oben) werden automatisch davor bzw. dahinter gesetzt.
+  </p>
+
+  <div style="margin-top:1.2rem"><button type="submit">Speichern</button></div>
+</form>
+
+<div class="card">
+  <h2 style="margin-top:0">Vorschau der Freigabe-E-Mail</h2>
+  <p class="hint">Betreff: <strong><%= settings.release_subject %></strong> · Absender: <strong><%= settings.mail_from_name %></strong></p>
+  <pre class="mono" style="white-space:pre-wrap"><% if (settings.mail_greeting) { %><%= settings.mail_greeting %>
+
+<% } %><%= settings.release_body.replace(/{name}/g, 'Anna Muster').replace(/{link}/g, baseUrl + '/zugang/…').replace(/{gueltig_bis}/g, '2026-12-31') %>
+
+—
+<%= settings.mail_footer %></pre>
+</div>
+
+<div class="card" id="verwalter">
+  <h2 style="margin-top:0">Hauptnachlassverwalter</h2>
+  <p class="muted">Diese Vertrauensperson erhält im Ernstfall einen Link zu einem <strong>Verwalter-Portal</strong>. Dort sieht sie, wer seinen Zugang schon geöffnet hat, und kann Links erneut versenden – aber <strong>keine</strong> vertraulichen Inhalte. Optional; leer lassen, wenn nicht gewünscht.</p>
+  <form action="/einstellungen/verwalter" method="post">
+    <div class="field-row">
+      <div>
+        <label for="executor_name">Name</label>
+        <input type="text" id="executor_name" name="executor_name" value="<%= settings.executor_name %>">
+      </div>
+      <div>
+        <label for="executor_phone">Telefon</label>
+        <input type="text" id="executor_phone" name="executor_phone" value="<%= settings.executor_phone %>">
+      </div>
+    </div>
+    <label for="executor_email">E-Mail (erhält den Verwalter-Link)</label>
+    <input type="email" id="executor_email" name="executor_email" value="<%= settings.executor_email %>">
+    <label for="executor_instructions">Anweisungen an den Verwalter</label>
+    <textarea id="executor_instructions" name="executor_instructions" style="min-height:100px"><%= settings.executor_instructions %></textarea>
+    <div style="margin-top:1rem; display:flex; gap:.6rem; align-items:center">
+      <button type="submit">Verwalter speichern</button>
+      <a class="btn btn-secondary" href="/verwalter-vorschau" target="_blank">👁️ Verwalteransicht vorschauen</a>
+    </div>
+  </form>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0">Verwalter-Portal testen (sicherer Testbetrieb)</h2>
+  <% if (testMode) { %>
+    <div class="flash">🧪 <strong>Testbetrieb ist aktiv.</strong> Alle E-Mails gehen ausschließlich an <strong><%= testEmail %></strong> – nichts erreicht echte Empfänger. Öffne den Verwalter-Link, den du dort erhalten hast, und probiere alles aus (auch „an andere Adresse senden").</div>
+    <form action="/verwalter-test/stop" method="post">
+      <button class="btn-warn" type="submit">Testbetrieb beenden</button>
+    </form>
+    <p class="hint">Beenden entfernt alle Test-Zugänge und schaltet den normalen Versand wieder frei. <strong>Wichtig:</strong> Vor dem echten Betrieb den Testbetrieb beenden.</p>
+  <% } else { %>
+    <p class="muted">Startet einen gefahrlosen Probelauf: Es werden echte (funktionierende) Zugänge erzeugt und dir der Verwalter-Link geschickt – aber <strong>alle</strong> E-Mails gehen nur an deine Test-Adresse, nie an echte Hinterbliebene.</p>
+    <form action="/verwalter-test/start" method="post" style="display:flex; gap:.6rem; flex-wrap:wrap; align-items:flex-end">
+      <div style="flex:1 1 240px">
+        <label for="test_email_portal">Test-Adresse (dein Postfach)</label>
+        <input type="email" id="test_email_portal" name="test_email" value="<%= testEmail %>" required>
+      </div>
+      <button type="submit">🧪 Testbetrieb starten</button>
+    </form>
+    <p class="hint">Voraussetzung: Es sind Hinterbliebene mit zugeordneten Einträgen/Kontakten/Gegenständen vorhanden.</p>
+  <% } %>
+</div>

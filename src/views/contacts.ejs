@@ -1,0 +1,37 @@
+<div class="row-between">
+  <h1>Adressbuch</h1>
+  <a class="btn" href="/kontakte/neu">+ Neuer Kontakt</a>
+</div>
+<p class="muted">Stellen und Personen, die im Nachlassfall zu benachrichtigen oder zu informieren sind – mit Anweisung, was dort zu regeln ist. Wird den zugeordneten Hinterbliebenen angezeigt.</p>
+
+<% if (contacts.length === 0) { %>
+  <div class="card muted">Noch keine Kontakte angelegt. Beispiele: Arbeitgeber, Versicherungen, Bank, Vereine, Abonnements, Vermieter.</div>
+<% } else { %>
+  <table>
+    <thead><tr><th>Kontakt</th><th>Art</th><th>Kontaktdaten</th><th>Geht an</th><th></th></tr></thead>
+    <tbody>
+      <% contacts.forEach(function(c){ %>
+        <tr>
+          <td>
+            <a href="/kontakte/<%= c.id %>"><strong><%= c.name || c.organization %></strong></a>
+            <% if (c.name && c.organization) { %><br><span class="muted"><%= c.organization %></span><% } %>
+          </td>
+          <td><% if (c.kind) { %><span class="pill cat"><%= c.kind %></span><% } %></td>
+          <td class="muted" style="font-size:.85rem">
+            <%= c.phone %><% if (c.phone && c.email) { %> · <% } %><%= c.email %>
+          </td>
+          <td>
+            <% if (c.recCount === 0) { %>
+              <span class="pill" style="background:#f7e4dc;color:#7a3418">niemand</span>
+            <% } else { %><span class="pill"><%= c.recCount %> Person(en)</span><% } %>
+          </td>
+          <td class="center">
+            <form action="/kontakte/<%= c.id %>/loeschen" method="post" class="inline" onsubmit="return confirm('Diesen Kontakt löschen?')">
+              <button class="link">löschen</button>
+            </form>
+          </td>
+        </tr>
+      <% }); %>
+    </tbody>
+  </table>
+<% } %>

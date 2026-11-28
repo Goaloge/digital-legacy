@@ -1,0 +1,61 @@
+<h1>Totmannschalter</h1>
+<% if (flash) { %><div class="flash"><%= flash %></div><% } %>
+
+<div class="card">
+  <div class="row-between">
+    <div>
+      <% if (state.stage === 0) { %><p class="status-ok">● Aktiv</p>
+      <% } else if (state.stage < 4) { %><p class="status-warn">▲ Warnstufe <%= state.stage %></p>
+      <% } else { %><p class="status-released">■ Freigegeben am <%= state.released_at %></p><% } %>
+      <p class="muted"><%= days %> Tage seit letzter Bestätigung.<% if (state.paused) { %> · <strong>Pausiert</strong><% } %></p>
+    </div>
+    <form action="/checkin" method="post"><button type="submit">✓ Ich lebe noch</button></form>
+  </div>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0">Fristen (aktuell)</h2>
+  <table>
+    <tr><td>Erste Bestätigungsanfrage nach</td><td><%= cfg.CHECKIN_INTERVAL_DAYS %> Tagen</td></tr>
+    <tr><td>Dringende Warnung nach</td><td><%= cfg.CHECKIN_INTERVAL_DAYS + cfg.REMINDER_2_DAYS %> Tagen</td></tr>
+    <tr><td>Letzte Warnung nach</td><td><%= cfg.CHECKIN_INTERVAL_DAYS + cfg.REMINDER_3_DAYS %> Tagen</td></tr>
+    <tr><td><strong>Automatische Freigabe nach</strong></td><td><strong><%= cfg.CHECKIN_INTERVAL_DAYS + cfg.RELEASE_DAYS %> Tagen</strong></td></tr>
+  </table>
+  <p class="hint">Fristen werden über die Umgebungsvariablen (.env) eingestellt.</p>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0">E-Mail-Versand testen</h2>
+  <p class="muted">Sendet eine Testnachricht – der echte Freigabeprozess wird dabei <strong>nicht</strong> ausgelöst.</p>
+  <p>SMTP-Status:
+    <% if (smtp.ok) { %><span class="status-ok"><%= smtp.message %></span>
+    <% } else { %><span class="status-warn"><%= smtp.message %></span><% } %>
+  </p>
+  <form action="/schalter/test" method="post">
+    <label for="test_email">Test-Adresse</label>
+    <input type="email" id="test_email" name="test_email" value="<%= state.test_email || '' %>" required>
+    <div style="margin-top:1rem"><button type="submit">📧 Testnachricht senden</button></div>
+  </form>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0">Steuerung</h2>
+  <div style="display:flex; gap:.6rem; flex-wrap:wrap">
+    <form action="/schalter/pause" method="post">
+      <button class="btn-secondary" type="submit"><%= state.paused ? '▶ Fortsetzen' : '⏸ Pausieren' %></button>
+    </form>
+    <form action="/schalter/freigabe" method="post" onsubmit="return confirm('WIRKLICH jetzt die Freigabe an alle Hinterbliebenen auslösen? Das kann nicht rückgängig gemacht werden.')">
+      <button class="btn-warn" type="submit">Freigabe jetzt manuell auslösen</button>
+    </form>
+  </div>
+  <p class="hint">Pausieren ist nützlich für längere Reisen. Die manuelle Freigabe ist endgültig.</p>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0">Protokoll (letzte Ereignisse)</h2>
+  <table>
+    <% log.forEach(function(l){ %>
+      <tr><td class="muted" style="white-space:nowrap"><%= l.at %></td><td><strong><%= l.event %></strong></td><td class="muted"><%= l.detail %></td></tr>
+    <% }); %>
+  </table>
+</div>

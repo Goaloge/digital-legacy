@@ -1,0 +1,33 @@
+<div class="row-between">
+  <h1>Persönliche Gegenstände</h1>
+  <a class="btn" href="/gegenstaende/neu">+ Neuer Gegenstand</a>
+</div>
+<p class="muted">Lege fest, wer welche persönlichen Gegenstände (Erinnerungsstücke, Schmuck, Möbel …) erhalten soll. Wird dem zugeordneten Hinterbliebenen angezeigt.</p>
+
+<% if (bequests.length === 0) { %>
+  <div class="card muted">Noch keine Gegenstände erfasst.</div>
+<% } else { %>
+  <table>
+    <thead><tr><th>Gegenstand</th><th>Aufbewahrungsort</th><th>Geht an</th><th></th></tr></thead>
+    <tbody>
+      <% bequests.forEach(function(b){ %>
+        <tr>
+          <td><a href="/gegenstaende/<%= b.id %>"><strong><%= b.name %></strong></a>
+            <% if (b.description) { %><br><span class="muted" style="font-size:.85rem"><%= b.description %></span><% } %>
+          </td>
+          <td class="muted" style="font-size:.85rem"><%= b.location %></td>
+          <td>
+            <% if (b.recipients.length === 0) { %>
+              <span class="pill" style="background:#f7e4dc;color:#7a3418">niemand</span>
+            <% } else { b.recipients.forEach(function(n){ %><span class="pill"><%= n %></span><% }); } %>
+          </td>
+          <td class="center">
+            <form action="/gegenstaende/<%= b.id %>/loeschen" method="post" class="inline" onsubmit="return confirm('Diesen Gegenstand löschen?')">
+              <button class="link">löschen</button>
+            </form>
+          </td>
+        </tr>
+      <% }); %>
+    </tbody>
+  </table>
+<% } %>

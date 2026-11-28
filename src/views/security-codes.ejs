@@ -1,0 +1,14 @@
+<h1>✅ 2FA ist aktiv</h1>
+
+<div class="alert">
+  <strong>Wichtig:</strong> Notiere dir diese Wiederherstellungscodes jetzt und bewahre sie sicher auf (z. B. ausgedruckt). Sie sind deine <strong>einzige Möglichkeit</strong>, dich anzumelden, falls du dein Handy bzw. die Authenticator-App verlierst. Jeder Code funktioniert nur einmal. Sie werden dir <strong>nur dieses eine Mal</strong> angezeigt.
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0">Deine Wiederherstellungscodes</h2>
+  <ul class="mono" style="columns:2; font-size:1.05rem; letter-spacing:.05em; line-height:2; list-style:none; padding:0">
+    <% codes.forEach(function(c){ %><li><%= c %></li><% }); %>
+  </ul>
+</div>
+
+<a class="btn" href="/sicherheit">Ich habe die Codes gesichert – weiter</a>

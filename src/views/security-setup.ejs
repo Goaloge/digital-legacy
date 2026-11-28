@@ -1,0 +1,25 @@
+<h1>2FA einrichten</h1>
+<% if (error) { %><div class="alert"><%= error %></div><% } %>
+
+<div class="card">
+  <h2 style="margin-top:0">Schritt 1 – App verbinden</h2>
+  <p class="muted">Scanne diesen QR-Code mit deiner Authenticator-App (Google Authenticator, Aegis, 1Password …).</p>
+  <div style="text-align:center; margin:1rem 0">
+    <img src="<%= qr %>" alt="QR-Code" style="max-width:220px; border:1px solid var(--line); border-radius:8px; background:#fff; padding:6px">
+  </div>
+  <p class="hint">Kannst du nicht scannen? Gib in der App diesen Schlüssel manuell ein:</p>
+  <p class="mono" style="font-size:1rem; letter-spacing:.05em"><%= secret %></p>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0">Schritt 2 – Bestätigen</h2>
+  <p class="muted">Gib den aktuell in der App angezeigten 6-stelligen Code ein, um 2FA zu aktivieren.</p>
+  <form action="/sicherheit/2fa/confirm" method="post">
+    <label for="code">6-stelliger Code</label>
+    <input type="text" id="code" name="code" inputmode="numeric" pattern="[0-9 ]*" autofocus required placeholder="123456" style="max-width:220px">
+    <div style="margin-top:1rem; display:flex; gap:.6rem">
+      <button type="submit">Aktivieren</button>
+      <a class="btn btn-secondary" href="/sicherheit">Abbrechen</a>
+    </div>
+  </form>
+</div>

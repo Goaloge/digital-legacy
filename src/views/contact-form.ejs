@@ -1,0 +1,58 @@
+<h1><%= contactId ? 'Kontakt bearbeiten' : 'Neuer Kontakt' %></h1>
+
+<form action="/kontakte/speichern" method="post" class="card">
+  <% if (contactId) { %><input type="hidden" name="id" value="<%= contactId %>"><% } %>
+
+  <div class="field-row">
+    <div>
+      <label for="name">Name / Ansprechpartner</label>
+      <input type="text" id="name" name="name" value="<%= contact.name %>" placeholder="z. B. Max Mustermann">
+    </div>
+    <div>
+      <label for="organization">Organisation / Firma</label>
+      <input type="text" id="organization" name="organization" value="<%= contact.organization %>" placeholder="z. B. Musterversicherung AG">
+    </div>
+  </div>
+  <p class="hint">Mindestens Name oder Organisation angeben.</p>
+
+  <label for="kind">Art</label>
+  <input type="text" id="kind" name="kind" value="<%= contact.kind %>" placeholder="z. B. Versicherung, Arbeitgeber, Verein, Bank, Abonnement" list="kinds">
+  <datalist id="kinds">
+    <option value="Versicherung"><option value="Arbeitgeber"><option value="Bank"><option value="Verein">
+    <option value="Abonnement"><option value="Vermieter"><option value="Behörde"><option value="Freund/Familie">
+  </datalist>
+
+  <div class="field-row">
+    <div>
+      <label for="phone">Telefon</label>
+      <input type="text" id="phone" name="phone" value="<%= contact.phone %>">
+    </div>
+    <div>
+      <label for="email">E-Mail</label>
+      <input type="text" id="email" name="email" value="<%= contact.email %>">
+    </div>
+  </div>
+
+  <label for="address">Adresse</label>
+  <input type="text" id="address" name="address" value="<%= contact.address %>" placeholder="Straße, PLZ Ort">
+
+  <label for="instructions">Was ist dort zu regeln?</label>
+  <textarea id="instructions" name="instructions" placeholder="z. B. Vertrag kündigen, Todesfall melden, Mitgliedschaft beenden, Kundennummer 12345 …"><%= contact.instructions %></textarea>
+  <p class="hint">Diese Anweisung sehen die zugeordneten Hinterbliebenen. Alles wird verschlüsselt gespeichert.</p>
+
+  <label>Welchen Hinterbliebenen soll dieser Kontakt angezeigt werden?</label>
+  <% if (recipients.length === 0) { %>
+    <p class="hint">Noch keine Hinterbliebenen angelegt. <a href="/empfaenger">Jetzt anlegen</a>.</p>
+  <% } else { %>
+    <div class="checks">
+      <% recipients.forEach(function(r){ %>
+        <label><input type="checkbox" name="recipients" value="<%= r.id %>" <%= assigned.indexOf(r.id)>=0 ? 'checked' : '' %>> <%= r.name %></label>
+      <% }); %>
+    </div>
+  <% } %>
+
+  <div style="margin-top:1.2rem; display:flex; gap:.6rem">
+    <button type="submit">Speichern</button>
+    <a class="btn btn-secondary" href="/kontakte">Abbrechen</a>
+  </div>
+</form>

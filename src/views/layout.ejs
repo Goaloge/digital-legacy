@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> · Digitaler Nachlass</title>
+  <link rel="stylesheet" href="/public/style.css">
+</head>
+<body>
+  <% var showChrome = (typeof chrome === 'undefined' || chrome); %>
+  <% if (showChrome) { %>
+  <header class="topbar">
+    <a href="/" class="brand">🕊️ <%= typeof brand !== 'undefined' ? brand : 'Digitaler Nachlass' %></a>
+    <nav>
+      <a href="/eintraege">Einträge</a>
+      <a href="/empfaenger">Hinterbliebene</a>
+      <a href="/gegenstaende">Gegenstände</a>
+      <a href="/kontakte">Adressbuch</a>
+      <a href="/schalter">Totmannschalter</a>
+      <a href="/einstellungen">Einstellungen</a>
+      <a href="/sicherheit">Sicherheit</a>
+      <form action="/logout" method="post" class="inline">
+        <button class="link">Abmelden</button>
+      </form>
+    </nav>
+  </header>
+  <% } %>
+  <main class="container <%= typeof mainClass !== 'undefined' ? mainClass : '' %>">
+    <%- body %>
+  </main>
+  <% if (showChrome) { %>
+  <footer class="foot">
+    <p>Private Nachlassverwaltung · Alle Daten verschlüsselt gespeichert</p>
+  </footer>
+  <% } %>
+</body>
+</html>

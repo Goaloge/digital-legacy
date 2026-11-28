@@ -1,0 +1,15 @@
+services:
+  nachlass:
+    build: .
+    container_name: digitaler-nachlass
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - nachlass-data:/data
+    ports:
+      # Nur lokal binden – der Reverse-Proxy (z. B. vor Discourse) terminiert HTTPS
+      # und leitet nachlass.deinedomain.de hierher weiter.
+      - "127.0.0.1:3000:3000"
+
+volumes:
+  nachlass-data:
