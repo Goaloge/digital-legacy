@@ -1,7 +1,20 @@
-<h1>Einstellungen</h1>
+<h1><%= t('Einstellungen') %></h1>
 <% if (flash) { %><div class="flash"><%= flash %></div><% } %>
 
-<p class="muted">Passe an, wie deine Anwendung und die versendeten E-Mails auftreten.</p>
+<div class="card">
+  <h2 style="margin-top:0"><%= t('Sprache / Language') %></h2>
+  <form action="/einstellungen/sprache" method="post" style="display:flex; gap:.6rem; flex-wrap:wrap; align-items:flex-end">
+    <div style="flex:0 1 220px">
+      <select name="lang">
+        <option value="de" <%= settings.lang === 'de' ? 'selected' : '' %>><%= t('Deutsch') %></option>
+        <option value="en" <%= settings.lang === 'en' ? 'selected' : '' %>><%= t('Englisch') %></option>
+      </select>
+    </div>
+    <button type="submit"><%= t('Speichern') %></button>
+  </form>
+</div>
+
+<p class="muted"><%= t('Passe an, wie deine Anwendung und die versendeten E-Mails auftreten.') %></p>
 
 <form action="/einstellungen" method="post" class="card">
   <h2 style="margin-top:0">Bezeichnung</h2>

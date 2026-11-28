@@ -1,46 +1,46 @@
 <% if (typeof preview !== 'undefined' && preview) { %>
   <div class="preview-banner">
-    👁️ <strong>Vorschau</strong> – so sieht <strong><%= recipientName %></strong> die Seite. Es wurde nichts ausgelöst und keine E-Mail versendet.
-    <a href="/empfaenger">Zurück</a>
+    👁️ <%- t('<strong>Vorschau</strong> – so sieht <strong>{name}</strong> die Seite. Es wurde nichts ausgelöst und keine E-Mail versendet.', { name: recipientName }) %>
+    <a href="/empfaenger"><%= t('Zurück') %></a>
   </div>
 <% } %>
 
-<h1>Hallo <%= recipientName %></h1>
-<p class="muted">Die folgenden Informationen wurden persönlich für Sie hinterlegt. Bitte gehen Sie vertraulich damit um und bewahren Sie sie an einem sicheren Ort auf.</p>
+<h1><%= t('Hallo {name}', { name: recipientName }) %></h1>
+<p class="muted"><%= t('Die folgenden Informationen wurden persönlich für Sie hinterlegt. Bitte gehen Sie vertraulich damit um und bewahren Sie sie an einem sicheren Ort auf.') %></p>
 
 <% if (totalEntries > 0 || contacts.length > 0) { %>
   <div class="export-bar">
-    <a class="btn" href="<%= fileBase %>/alles.zip">📦 Alles herunterladen<% if (fileCount > 0) { %> (Text + Dateien)<% } %></a>
-    <button type="button" class="btn btn-secondary" onclick="window.print()">🖨️ Drucken / als PDF</button>
-    <a class="btn btn-secondary" href="<%= fileBase %>/export">⬇︎ Nur Text (.txt)</a>
+    <a class="btn" href="<%= fileBase %>/alles.zip">📦 <%= t('Alles herunterladen') %><% if (fileCount > 0) { %> <%= t('(Text + Dateien)') %><% } %></a>
+    <button type="button" class="btn btn-secondary" onclick="window.print()">🖨️ <%= t('Drucken / als PDF') %></button>
+    <a class="btn btn-secondary" href="<%= fileBase %>/export">⬇︎ <%= t('Nur Text (.txt)') %></a>
   </div>
 <% } %>
 
 <% if (totalEntries === 0 && contacts.length === 0 && bequests.length === 0) { %>
-  <div class="card">Es sind aktuell keine Informationen für Sie hinterlegt.</div>
+  <div class="card"><%= t('Es sind aktuell keine Informationen für Sie hinterlegt.') %></div>
 <% } else { %>
 
   <!-- Zusammenfassung -->
   <div class="release-summary">
-    <div class="rs-stat"><span class="rs-num"><%= totalEntries %></span><span class="rs-lbl">Einträge</span></div>
-    <div class="rs-stat"><span class="rs-num"><%= contacts.length %></span><span class="rs-lbl">Kontakte</span></div>
-    <div class="rs-stat"><span class="rs-num"><%= bequests.length %></span><span class="rs-lbl">Gegenstände</span></div>
+    <div class="rs-stat"><span class="rs-num"><%= totalEntries %></span><span class="rs-lbl"><%= t('Einträge') %></span></div>
+    <div class="rs-stat"><span class="rs-num"><%= contacts.length %></span><span class="rs-lbl"><%= t('Kontakte') %></span></div>
+    <div class="rs-stat"><span class="rs-num"><%= bequests.length %></span><span class="rs-lbl"><%= t('Gegenstände') %></span></div>
   </div>
 
   <!-- Sprungmenü -->
   <div class="index-hint">
     <span class="index-hint-icon">👆</span>
-    <span><strong>Diese Bereiche sind anklickbar.</strong> Tippen Sie auf einen Bereich, um direkt zu den hinterlegten Daten zu springen – oder scrollen Sie einfach weiter nach unten, dort steht alles ausführlich.</span>
+    <span><%- t('<strong>Diese Bereiche sind anklickbar.</strong> Tippen Sie auf einen Bereich, um direkt zu den hinterlegten Daten zu springen – oder scrollen Sie einfach weiter nach unten, dort steht alles ausführlich.') %></span>
   </div>
-  <nav class="release-index" aria-label="Kategorien">
+  <nav class="release-index" aria-label="<%= t('Kategorien') %>">
     <% groups.forEach(function(g){ %>
       <a href="#<%= g.anchor %>"><%= g.label %> <span class="idx-count"><%= g.entries.length %></span></a>
     <% }); %>
     <% if (contacts.length) { %>
-      <a href="#adressbuch">Zu benachrichtigen <span class="idx-count"><%= contacts.length %></span></a>
+      <a href="#adressbuch"><%= t('Zu benachrichtigen') %> <span class="idx-count"><%= contacts.length %></span></a>
     <% } %>
     <% if (bequests.length) { %>
-      <a href="#gegenstaende">Persönliche Gegenstände <span class="idx-count"><%= bequests.length %></span></a>
+      <a href="#gegenstaende"><%= t('Persönliche Gegenstände') %> <span class="idx-count"><%= bequests.length %></span></a>
     <% } %>
   </nav>
 
@@ -54,22 +54,22 @@
           <% if (e.username || e.password) { %>
             <table class="cred-table">
               <% if (e.username) { %>
-                <tr><th>Benutzername</th><td class="mono"><%= e.username %></td></tr>
+                <tr><th><%= t('Benutzername') %></th><td class="mono"><%= e.username %></td></tr>
               <% } %>
               <% if (e.password) { %>
-                <tr><th>Passwort</th><td class="mono"><%= e.password %></td></tr>
+                <tr><th><%= t('Passwort') %></th><td class="mono"><%= e.password %></td></tr>
               <% } %>
             </table>
           <% } %>
           <% if (e.secret) { %>
             <div class="entry-block">
-              <span class="block-label">Notizen</span>
+              <span class="block-label"><%= t('Notizen') %></span>
               <pre class="mono entry-secret"><%= e.secret %></pre>
             </div>
           <% } %>
           <% if (e.links && e.links.length) { %>
             <div class="entry-block">
-              <span class="block-label">Links</span>
+              <span class="block-label"><%= t('Links') %></span>
               <ul class="link-list">
                 <% e.links.forEach(function(l){ %>
                   <li><a href="<%= l %>" target="_blank" rel="noopener noreferrer"><%= l %></a></li>
@@ -79,7 +79,7 @@
           <% } %>
           <% if (e.files && e.files.length) { %>
             <div class="entry-block">
-              <span class="block-label">Dateien</span>
+              <span class="block-label"><%= t('Dateien') %></span>
               <ul class="file-list">
                 <% e.files.forEach(function(f){ %>
                   <li><a href="<%= fileBase %>/datei/<%= f.id %>">⬇︎ <%= f.filename %></a> <span class="muted">(<%= Math.round(f.size/1024) %> KB)</span></li>
@@ -94,7 +94,7 @@
 
   <% if (contacts.length) { %>
     <section class="release-cat" id="adressbuch">
-      <h2 class="cat-title">Zu benachrichtigen / zu regeln</h2>
+      <h2 class="cat-title"><%= t('Zu benachrichtigen / zu regeln') %></h2>
       <% contacts.forEach(function(c){ %>
         <div class="card entry">
           <h3 class="entry-title">
@@ -103,13 +103,13 @@
           </h3>
           <% if (c.name && c.organization) { %><p class="muted" style="margin:.1rem 0 .5rem"><%= c.organization %></p><% } %>
           <table class="cred-table">
-            <% if (c.phone) { %><tr><th>Telefon</th><td><%= c.phone %></td></tr><% } %>
-            <% if (c.email) { %><tr><th>E-Mail</th><td><%= c.email %></td></tr><% } %>
-            <% if (c.address) { %><tr><th>Adresse</th><td><%= c.address %></td></tr><% } %>
+            <% if (c.phone) { %><tr><th><%= t('Telefon') %></th><td><%= c.phone %></td></tr><% } %>
+            <% if (c.email) { %><tr><th><%= t('E-Mail') %></th><td><%= c.email %></td></tr><% } %>
+            <% if (c.address) { %><tr><th><%= t('Adresse') %></th><td><%= c.address %></td></tr><% } %>
           </table>
           <% if (c.instructions) { %>
             <div class="entry-block">
-              <span class="block-label">Zu regeln</span>
+              <span class="block-label"><%= t('Zu regeln') %></span>
               <pre class="mono entry-secret"><%= c.instructions %></pre>
             </div>
           <% } %>
@@ -120,17 +120,17 @@
 
   <% if (bequests.length) { %>
     <section class="release-cat" id="gegenstaende">
-      <h2 class="cat-title">Persönliche Gegenstände für Sie</h2>
+      <h2 class="cat-title"><%= t('Persönliche Gegenstände für Sie') %></h2>
       <% bequests.forEach(function(b){ %>
         <div class="card entry">
           <h3 class="entry-title"><%= b.name %></h3>
           <table class="cred-table">
-            <% if (b.description) { %><tr><th>Beschreibung</th><td><%= b.description %></td></tr><% } %>
-            <% if (b.location) { %><tr><th>Aufbewahrungsort</th><td><%= b.location %></td></tr><% } %>
+            <% if (b.description) { %><tr><th><%= t('Beschreibung') %></th><td><%= b.description %></td></tr><% } %>
+            <% if (b.location) { %><tr><th><%= t('Aufbewahrungsort') %></th><td><%= b.location %></td></tr><% } %>
           </table>
           <% if (b.note) { %>
             <div class="entry-block">
-              <span class="block-label">Persönliche Notiz</span>
+              <span class="block-label"><%= t('Persönliche Notiz') %></span>
               <pre class="mono entry-secret"><%= b.note %></pre>
             </div>
           <% } %>
@@ -141,4 +141,4 @@
 
 <% } %>
 
-<p class="muted release-foot">Dieser Zugang ist zeitlich begrenzt gültig. Speichern Sie sich die Inhalte bei Bedarf lokal ab.</p>
+<p class="muted release-foot"><%= t('Dieser Zugang ist zeitlich begrenzt gültig. Speichern Sie sich die Inhalte bei Bedarf lokal ab.') %></p>

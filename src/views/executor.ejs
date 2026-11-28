@@ -1,40 +1,40 @@
 <% var isPreview = (typeof preview !== 'undefined' && preview); %>
 <% if (isPreview) { %>
   <div class="preview-banner">
-    👁️ <strong>Vorschau</strong> – so sieht Ihr Nachlassverwalter dieses Portal im Ernstfall. Aktuell nur Beispiel-Status (noch keine echte Freigabe). Aktionen sind hier deaktiviert.
-    <a href="/einstellungen#verwalter">Zurück</a>
+    👁️ <%- t('<strong>Vorschau</strong> – so sieht Ihr Nachlassverwalter dieses Portal im Ernstfall. Aktuell nur Beispiel-Status (noch keine echte Freigabe). Aktionen sind hier deaktiviert.') %>
+    <a href="/einstellungen#verwalter"><%= t('Zurück') %></a>
   </div>
 <% } %>
-<h1>Verwalter-Portal</h1>
-<p class="muted">Übersicht über den Zustellstatus der digitalen Nachlass-Zugänge. Sie sehen hier <strong>keine</strong> vertraulichen Inhalte der Hinterbliebenen – nur, wer seinen Zugang bereits geöffnet hat, und können den Link bei Bedarf erneut senden.</p>
+<h1><%= t('Verwalter-Portal') %></h1>
+<p class="muted"><%- t('Übersicht über den Zustellstatus der digitalen Nachlass-Zugänge. Sie sehen hier <strong>keine</strong> vertraulichen Inhalte der Hinterbliebenen – nur, wer seinen Zugang bereits geöffnet hat, und können den Link bei Bedarf erneut senden.') %></p>
 
 <% if (flash) { %><div class="flash"><%= flash %></div><% } %>
 
 <% if (instructions) { %>
   <div class="card">
-    <span class="block-label">Anweisungen</span>
+    <span class="block-label"><%= t('Anweisungen') %></span>
     <p style="margin:.3rem 0 0; white-space:pre-wrap"><%= instructions %></p>
   </div>
 <% } %>
 
 <% if (recipients.length === 0) { %>
-  <div class="card muted">Es wurden noch keine Zugänge erzeugt.</div>
+  <div class="card muted"><%= t('Es wurden noch keine Zugänge erzeugt.') %></div>
 <% } else { %>
   <% var open = recipients.filter(function(r){ return !r.used_at; }).length; %>
   <div class="release-summary">
-    <div class="rs-stat"><span class="rs-num"><%= recipients.length %></span><span class="rs-lbl">Personen</span></div>
-    <div class="rs-stat"><span class="rs-num"><%= recipients.length - open %></span><span class="rs-lbl">geöffnet</span></div>
-    <div class="rs-stat"><span class="rs-num"><%= open %></span><span class="rs-lbl">offen</span></div>
+    <div class="rs-stat"><span class="rs-num"><%= recipients.length %></span><span class="rs-lbl"><%= t('Personen') %></span></div>
+    <div class="rs-stat"><span class="rs-num"><%= recipients.length - open %></span><span class="rs-lbl"><%= t('geöffnet') %></span></div>
+    <div class="rs-stat"><span class="rs-num"><%= open %></span><span class="rs-lbl"><%= t('offen') %></span></div>
   </div>
 
   <% if (open > 0 && !isPreview) { %>
     <form action="/verwalter/<%= token %>/erneut-alle" method="post" style="margin:0 0 1rem">
-      <button type="submit">📧 Link an alle offenen Personen erneut senden</button>
+      <button type="submit">📧 <%= t('Link an alle offenen Personen erneut senden') %></button>
     </form>
   <% } %>
 
   <table>
-    <thead><tr><th>Person</th><th>Kontakt</th><th>Status</th><th></th></tr></thead>
+    <thead><tr><th><%= t('Person') %></th><th><%= t('Kontakt') %></th><th><%= t('Status') %></th><th></th></tr></thead>
     <tbody>
       <% recipients.forEach(function(r){ %>
         <tr>
@@ -48,7 +48,7 @@
             <% if (r.address) { %><span class="muted">🏠 <%= r.address %></span><br><% } %>
             <% if (r.guardian_name || r.guardian_email || r.guardian_phone) { %>
               <span class="muted" style="display:block; margin-top:.3rem; padding-top:.3rem; border-top:1px solid var(--line)">
-                <strong>Bevollmächtigter:</strong>
+                <strong><%= t('Bevollmächtigter:') %></strong>
                 <%= r.guardian_name || '' %>
                 <% if (r.guardian_email) { %><br>✉ <%= r.guardian_email %><% } %>
                 <% if (r.guardian_phone) { %><br>☎ <%= r.guardian_phone %><% } %>
@@ -57,22 +57,22 @@
           </td>
           <td>
             <% if (r.used_at) { %>
-              <span class="status-ok">● geöffnet</span><br><span class="muted" style="font-size:.8rem"><%= r.used_at %></span>
+              <span class="status-ok"><%= t('● geöffnet') %></span><br><span class="muted" style="font-size:.8rem"><%= r.used_at %></span>
             <% } else { %>
-              <span class="status-warn">▲ noch nicht geöffnet</span>
-              <% if (r.reminder_count > 0) { %><br><span class="muted" style="font-size:.8rem"><%= r.reminder_count %> Erinnerung(en) gesendet</span><% } %>
+              <span class="status-warn"><%= t('▲ noch nicht geöffnet') %></span>
+              <% if (r.reminder_count > 0) { %><br><span class="muted" style="font-size:.8rem"><%= t('{n} Erinnerung(en) gesendet', { n: r.reminder_count }) %></span><% } %>
             <% } %>
           </td>
           <td>
             <% if (!isPreview) { %>
               <form action="/verwalter/<%= token %>/erneut/<%= r.id %>" method="post" style="margin:0 0 .4rem">
-                <button class="btn-secondary" type="submit" style="padding:.35rem .7rem">An hinterlegte Adresse senden</button>
+                <button class="btn-secondary" type="submit" style="padding:.35rem .7rem"><%= t('An hinterlegte Adresse senden') %></button>
               </form>
               <form action="/verwalter/<%= token %>/senden-an/<%= r.id %>" method="post" style="display:flex; gap:.35rem; flex-wrap:wrap">
-                <input type="email" name="email" placeholder="andere E-Mail-Adresse" required style="flex:1 1 160px; padding:.35rem .5rem">
-                <button type="submit" style="padding:.35rem .7rem">Senden</button>
+                <input type="email" name="email" placeholder="<%= t('andere E-Mail-Adresse') %>" required style="flex:1 1 160px; padding:.35rem .5rem">
+                <button type="submit" style="padding:.35rem .7rem"><%= t('Senden') %></button>
               </form>
-              <p class="hint" style="margin:.25rem 0 0">Falls sich die Adresse geändert hat.</p>
+              <p class="hint" style="margin:.25rem 0 0"><%= t('Falls sich die Adresse geändert hat.') %></p>
             <% } else { %>
               <span class="muted" style="font-size:.8rem">–</span>
             <% } %>
@@ -84,10 +84,10 @@
 <% } %>
 
 <% if (typeof contacts !== 'undefined' && contacts.length) { %>
-  <h2>Adressbuch – zu benachrichtigende Stellen</h2>
-  <p class="muted">Kontaktdaten von Stellen (Versicherungen, Arbeitgeber, Vereine …), die im Nachlassfall informiert werden sollten.</p>
+  <h2><%= t('Adressbuch – zu benachrichtigende Stellen') %></h2>
+  <p class="muted"><%= t('Kontaktdaten von Stellen (Versicherungen, Arbeitgeber, Vereine …), die im Nachlassfall informiert werden sollten.') %></p>
   <table>
-    <thead><tr><th>Stelle</th><th>Art</th><th>Kontakt</th></tr></thead>
+    <thead><tr><th><%= t('Stelle') %></th><th><%= t('Art') %></th><th><%= t('Kontakt') %></th></tr></thead>
     <tbody>
       <% contacts.forEach(function(c){ %>
         <tr>

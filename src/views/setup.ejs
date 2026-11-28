@@ -1,15 +1,20 @@
 <div class="auth-wrap">
-  <h1>Ersteinrichtung</h1>
-  <p class="muted">Lege deinen Eigentümer-Zugang an. Dieses Passwort schützt alle hinterlegten Daten.</p>
+  <h1><%= t('Ersteinrichtung') %></h1>
+  <p class="muted"><%= t('Lege deinen Eigentümer-Zugang an. Dieses Passwort schützt alle hinterlegten Daten.') %></p>
   <% if (error) { %><div class="alert"><%= error %></div><% } %>
   <form action="/setup" method="post" class="card">
-    <label for="email">Deine E-Mail (für Erinnerungen des Totmannschalters)</label>
+    <label for="lang"><%= t('Sprache / Language') %></label>
+    <select id="lang" name="lang">
+      <option value="de" <%= lang === 'de' ? 'selected' : '' %>><%= t('Deutsch') %></option>
+      <option value="en" <%= lang === 'en' ? 'selected' : '' %>><%= t('Englisch') %></option>
+    </select>
+    <label for="email"><%= t('Deine E-Mail (für Erinnerungen des Totmannschalters)') %></label>
     <input type="email" id="email" name="email" required>
-    <label for="password">Passwort (mind. 10 Zeichen)</label>
+    <label for="password"><%= t('Passwort (mind. 10 Zeichen)') %></label>
     <input type="password" id="password" name="password" required>
-    <label for="password2">Passwort wiederholen</label>
+    <label for="password2"><%= t('Passwort wiederholen') %></label>
     <input type="password" id="password2" name="password2" required>
-    <p class="hint">Wichtig: Verwahre dieses Passwort sicher. Ohne es kommst du selbst nicht mehr an die Verwaltung.</p>
-    <div style="margin-top:1rem"><button type="submit">Einrichten &amp; anmelden</button></div>
+    <p class="hint"><%= t('Wichtig: Verwahre dieses Passwort sicher. Ohne es kommst du selbst nicht mehr an die Verwaltung.') %></p>
+    <div style="margin-top:1rem"><button type="submit"><%- t('Einrichten &amp; anmelden') %></button></div>
   </form>
 </div>

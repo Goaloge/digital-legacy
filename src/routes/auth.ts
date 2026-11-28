@@ -16,6 +16,8 @@ import {
 } from '../auth.js';
 import { verifyToken, hashRecoveryCode } from '../totp.js';
 import { checkin, getCheckinToken } from '../deadman.js';
+import { setSetting } from '../settings.js';
+import { currentLang, t } from '../i18n.js';
 
 /** Ersteinrichtung, Login/Logout und der Check-in-Link. */
 export async function registerAuthRoutes(app: FastifyInstance): Promise<void> {
@@ -27,19 +29,21 @@ export async function registerAuthRoutes(app: FastifyInstance): Promise<void> {
 
   app.post('/setup', async (req, reply) => {
     if (ownerExists()) return reply.redirect('/login');
-    const { email, password, password2 } = req.body as Record<string, string>;
+    const { email, password, password2, lang } = req.body as Record<string, string>;
+    if (lang === 'en' || lang === 'de') setSetting('lang', lang);
+    const L = currentLang();
     if (!email || !password || password.length < 10) {
       return reply.view('setup.ejs', {
         title: 'Ersteinrichtung',
         chrome: false,
-        error: 'Bitte E-Mail und ein Passwort mit mindestens 10 Zeichen angeben.',
+        error: t(L, 'Bitte E-Mail und ein Passwort mit mindestens 10 Zeichen angeben.'),
       });
     }
     if (password !== password2) {
       return reply.view('setup.ejs', {
         title: 'Ersteinrichtung',
         chrome: false,
-        error: 'Die Passwörter stimmen nicht überein.',
+        error: t(L, 'Die Passwörter stimmen nicht überein.'),
       });
     }
     const hash = await hashPassword(password);
@@ -62,7 +66,7 @@ export async function registerAuthRoutes(app: FastifyInstance): Promise<void> {
     const owner = getOwner();
     if (!owner || !(await verifyPassword(owner.password_hash, password ?? ''))) {
       logEvent('login_failed', '');
-      return reply.view('login.ejs', { title: 'Anmelden', chrome: false, error: 'Falsches Passwort.' });
+      return reply.view('login.ejs', { title: 'Anmelden', chrome: false, error: t(currentLang(), 'Falsches Passwort.') });
     }
     if (is2faEnabled()) {
       setPending2FA(reply);

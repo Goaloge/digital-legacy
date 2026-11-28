@@ -1,39 +1,39 @@
 <div class="row-between">
-  <h1>Übersicht</h1>
-  <form action="/checkin" method="post"><button type="submit">✓ Ich lebe noch</button></form>
+  <h1><%= t('Übersicht') %></h1>
+  <form action="/checkin" method="post"><button type="submit"><%= t('✓ Ich lebe noch') %></button></form>
 </div>
 
 <% if (state.stage >= 4) { %>
-  <div class="alert"><strong>Freigegeben.</strong> Die Daten wurden am <%= state.released_at %> an die Hinterbliebenen freigegeben.</div>
+  <div class="alert"><strong><%= t('Freigegeben.') %></strong> <%= t('Die Daten wurden an die Hinterbliebenen freigegeben am {d}.', { d: state.released_at }) %></div>
 <% } else if (state.paused) { %>
-  <div class="flash">Der Totmannschalter ist <strong>pausiert</strong>.</div>
+  <div class="flash"><%- t('Der Totmannschalter ist <strong>pausiert</strong>.') %></div>
 <% } %>
 
 <div class="grid">
-  <div class="card stat"><div class="num"><%= entryCount %></div><div class="lbl">Einträge</div></div>
-  <div class="card stat"><div class="num"><%= recipientCount %></div><div class="lbl">Hinterbliebene</div></div>
+  <div class="card stat"><div class="num"><%= entryCount %></div><div class="lbl"><%= t('Einträge') %></div></div>
+  <div class="card stat"><div class="num"><%= recipientCount %></div><div class="lbl"><%= t('Hinterbliebene') %></div></div>
   <div class="card stat">
-    <div class="num"><%= days %></div><div class="lbl">Tage ohne Bestätigung</div>
+    <div class="num"><%= days %></div><div class="lbl"><%= t('Tage ohne Bestätigung') %></div>
   </div>
 </div>
 
 <div class="card">
   <div class="row-between">
     <div>
-      <h2 style="margin-top:0">Totmannschalter</h2>
+      <h2 style="margin-top:0"><%= t('Totmannschalter') %></h2>
       <% if (state.stage === 0) { %>
-        <p class="status-ok">● Aktiv – alles in Ordnung</p>
+        <p class="status-ok"><%= t('● Aktiv – alles in Ordnung') %></p>
       <% } else if (state.stage < 4) { %>
-        <p class="status-warn">▲ Warnstufe <%= state.stage %> – bitte bestätigen</p>
+        <p class="status-warn"><%= t('▲ Warnstufe {n} – bitte bestätigen', { n: state.stage }) %></p>
       <% } else { %>
-        <p class="status-released">■ Freigegeben</p>
+        <p class="status-released"><%= t('■ Freigegeben') %></p>
       <% } %>
-      <p class="muted">Nächste Erinnerung nach <%= cfg.CHECKIN_INTERVAL_DAYS %> Tagen, Freigabe nach <%= cfg.RELEASE_DAYS + cfg.CHECKIN_INTERVAL_DAYS %> Tagen ohne Bestätigung.</p>
+      <p class="muted"><%= t('Nächste Erinnerung nach {a} Tagen, Freigabe nach {b} Tagen ohne Bestätigung.', { a: cfg.CHECKIN_INTERVAL_DAYS, b: cfg.RELEASE_DAYS + cfg.CHECKIN_INTERVAL_DAYS }) %></p>
     </div>
-    <a class="btn btn-secondary" href="/schalter">Einstellungen</a>
+    <a class="btn btn-secondary" href="/schalter"><%= t('Einstellungen') %></a>
   </div>
 </div>
 
 <% if (unassigned > 0) { %>
-  <div class="alert"><strong><%= unassigned %></strong> Eintrag/Einträge sind noch <strong>keinem Hinterbliebenen</strong> zugeordnet – diese würden bei einer Freigabe niemanden erreichen. <a href="/eintraege">Jetzt zuordnen</a></div>
+  <div class="alert"><%- t('<strong>{n}</strong> Eintrag/Einträge sind noch <strong>keinem Hinterbliebenen</strong> zugeordnet – diese würden bei einer Freigabe niemanden erreichen.', { n: unassigned }) %> <a href="/eintraege"><%= t('Jetzt zuordnen') %></a></div>
 <% } %>

@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="de">
+<html lang="<%= typeof lang !== 'undefined' ? lang : 'de' %>">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title><%= title %> · Digitaler Nachlass</title>
+  <title><%= title %> · <%= typeof brand !== 'undefined' ? brand : 'Digitaler Nachlass' %></title>
   <link rel="stylesheet" href="/public/style.css">
 </head>
 <body>
@@ -12,15 +12,15 @@
   <header class="topbar">
     <a href="/" class="brand">🕊️ <%= typeof brand !== 'undefined' ? brand : 'Digitaler Nachlass' %></a>
     <nav>
-      <a href="/eintraege">Einträge</a>
-      <a href="/empfaenger">Hinterbliebene</a>
-      <a href="/gegenstaende">Gegenstände</a>
-      <a href="/kontakte">Adressbuch</a>
-      <a href="/schalter">Totmannschalter</a>
-      <a href="/einstellungen">Einstellungen</a>
-      <a href="/sicherheit">Sicherheit</a>
+      <a href="/eintraege"><%= t('Einträge') %></a>
+      <a href="/empfaenger"><%= t('Hinterbliebene') %></a>
+      <a href="/gegenstaende"><%= t('Gegenstände') %></a>
+      <a href="/kontakte"><%= t('Adressbuch') %></a>
+      <a href="/schalter"><%= t('Totmannschalter') %></a>
+      <a href="/einstellungen"><%= t('Einstellungen') %></a>
+      <a href="/sicherheit"><%= t('Sicherheit') %></a>
       <form action="/logout" method="post" class="inline">
-        <button class="link">Abmelden</button>
+        <button class="link"><%= t('Abmelden') %></button>
       </form>
     </nav>
   </header>
@@ -30,7 +30,7 @@
   </main>
   <% if (showChrome) { %>
   <footer class="foot">
-    <p>Private Nachlassverwaltung · Alle Daten verschlüsselt gespeichert</p>
+    <p><%= t('Private Nachlassverwaltung · Alle Daten verschlüsselt gespeichert') %></p>
   </footer>
   <% } %>
 </body>

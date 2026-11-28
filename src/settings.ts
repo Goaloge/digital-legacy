@@ -16,7 +16,8 @@ export type SettingKey =
   | 'executor_name' // Hauptnachlassverwalter: Name
   | 'executor_email' // Hauptnachlassverwalter: E-Mail
   | 'executor_phone' // Hauptnachlassverwalter: Telefon
-  | 'executor_instructions'; // Anweisungen an den Verwalter
+  | 'executor_instructions' // Anweisungen an den Verwalter
+  | 'lang'; // Oberflächensprache: 'de' | 'en'
 
 export const DEFAULT_RELEASE_BODY = `Hallo {name},
 
@@ -41,6 +42,7 @@ const DEFAULTS: Record<SettingKey, string> = {
     'Bitte prüfe im Verwalter-Portal, welche Personen ihren Zugang bereits geöffnet haben. ' +
     'Nimm mit denjenigen Kontakt auf, bei denen der Zugang noch offen ist, und sende ihnen den ' +
     'Link bei Bedarf erneut.',
+  lang: 'de',
 };
 
 export function getSetting(key: SettingKey): string {
@@ -62,6 +64,7 @@ export function getAllSettings(): Record<SettingKey, string> {
     executor_email: getSetting('executor_email'),
     executor_phone: getSetting('executor_phone'),
     executor_instructions: getSetting('executor_instructions'),
+    lang: getSetting('lang'),
   };
 }
 

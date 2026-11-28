@@ -472,6 +472,13 @@ export async function registerAppRoutes(app: FastifyInstance): Promise<void> {
     });
   });
 
+  // Oberflächensprache umschalten
+  app.post('/einstellungen/sprache', async (req, reply) => {
+    const lang = (req.body as { lang?: string }).lang;
+    if (lang === 'de' || lang === 'en') setSetting('lang', lang);
+    return reply.redirect('/einstellungen');
+  });
+
   // Testbetrieb des Verwalter-Portals starten (alle Mails an Test-Adresse)
   app.post('/verwalter-test/start', async (req, reply) => {
     const email = ((req.body as { test_email?: string }).test_email ?? '').trim();

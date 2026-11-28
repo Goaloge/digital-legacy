@@ -1,25 +1,24 @@
 <div class="row-between">
-  <h1>Einträge</h1>
+  <h1><%= t('Einträge') %></h1>
   <div style="display:flex; gap:.6rem">
-    <a class="btn btn-secondary" href="/kategorien">Kategorien verwalten</a>
-    <a class="btn" href="/eintraege/neu">+ Neuer Eintrag</a>
+    <a class="btn btn-secondary" href="/kategorien"><%= t('Kategorien verwalten') %></a>
+    <a class="btn" href="/eintraege/neu"><%= t('+ Neuer Eintrag') %></a>
   </div>
 </div>
 
 <% if (entries.length === 0) { %>
-  <div class="card muted">Noch keine Einträge. Lege deinen ersten an.</div>
+  <div class="card muted"><%= t('Noch keine Einträge. Lege deinen ersten an.') %></div>
 <% } else { %>
 
   <%
-    // Nur Kategorien anbieten, die auch tatsächlich vorkommen.
     var present = [];
     entries.forEach(function(e){ if (present.indexOf(e.category) < 0) present.push(e.category); });
   %>
 
   <div class="filter-bar">
-    <input type="search" id="entry-search" placeholder="🔍 Suche nach Titel oder Empfänger …" autocomplete="off">
+    <input type="search" id="entry-search" placeholder="<%= t('🔍 Suche nach Titel oder Empfänger …') %>" autocomplete="off">
     <select id="entry-filter">
-      <option value="">Alle Kategorien</option>
+      <option value=""><%= t('Alle Kategorien') %></option>
       <% present.forEach(function(cat){ %>
         <option value="<%= cat %>"><%= categories[cat] || cat %></option>
       <% }); %>
@@ -27,7 +26,7 @@
   </div>
 
   <table id="entry-table">
-    <thead><tr><th>Titel</th><th>Kategorie</th><th>Geht an</th><th></th></tr></thead>
+    <thead><tr><th><%= t('Titel') %></th><th><%= t('Kategorie') %></th><th><%= t('Geht an') %></th><th></th></tr></thead>
     <tbody>
       <% entries.forEach(function(e){ %>
         <% var names = recByEntry.filter(function(r){return r.entry_id===e.id;}); %>
@@ -37,17 +36,17 @@
           <td><span class="pill cat"><%= categories[e.category] || e.category %></span></td>
           <td>
             <% if (names.length === 0) { %>
-              <span class="pill" style="background:#f7e4dc;color:#7a3418">niemand</span>
+              <span class="pill" style="background:#f7e4dc;color:#7a3418"><%= t('niemand') %></span>
             <% } else { names.forEach(function(n){ %><span class="pill"><%= n.name %></span><% }); } %>
           </td>
           <td class="center">
-            <form action="/eintraege/<%= e.id %>/loeschen" method="post" class="inline" onsubmit="return confirm('Diesen Eintrag wirklich löschen?')">
-              <button class="link">löschen</button>
+            <form action="/eintraege/<%= e.id %>/loeschen" method="post" class="inline" onsubmit="return confirm('<%= t('Diesen Eintrag wirklich löschen?') %>')">
+              <button class="link"><%= t('löschen') %></button>
             </form>
           </td>
         </tr>
       <% }); %>
-      <tr id="no-results" hidden><td colspan="4" class="muted" style="text-align:center; padding:1.2rem">Keine Einträge gefunden.</td></tr>
+      <tr id="no-results" hidden><td colspan="4" class="muted" style="text-align:center; padding:1.2rem"><%= t('Keine Einträge gefunden.') %></td></tr>
     </tbody>
   </table>
   <p class="hint" id="entry-count"></p>
@@ -59,6 +58,7 @@
       var rows = Array.prototype.slice.call(document.querySelectorAll('.entry-row'));
       var noResults = document.getElementById('no-results');
       var count = document.getElementById('entry-count');
+      var tpl = '<%= t('{v} von {n} Einträgen') %>';
       function apply(){
         var q = search.value.trim().toLowerCase();
         var cat = filter.value;
@@ -71,7 +71,7 @@
           if (show) visible++;
         });
         noResults.hidden = visible !== 0;
-        count.textContent = visible + ' von ' + rows.length + ' Einträgen';
+        count.textContent = tpl.replace('{v}', visible).replace('{n}', rows.length);
       }
       search.addEventListener('input', apply);
       filter.addEventListener('change', apply);

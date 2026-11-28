@@ -1,9 +1,9 @@
 <div class="auth-wrap center">
   <% if (typeof invalid !== 'undefined' && invalid) { %>
-    <h1>❌ Link ungültig</h1>
-    <p class="muted">Dieser Bestätigungslink ist nicht gültig. Bitte nutze den aktuellen Link aus deiner E-Mail.</p>
+    <h1><%= t('❌ Link ungültig') %></h1>
+    <p class="muted"><%= t('Dieser Bestätigungslink ist nicht gültig. Bitte nutze den aktuellen Link aus deiner E-Mail.') %></p>
   <% } else { %>
-    <h1>✅ Danke – Lebenszeichen bestätigt</h1>
-    <p class="muted">Der Totmannschalter wurde zurückgesetzt. Es passiert nichts. Du kannst dieses Fenster schließen.</p>
+    <h1><%= t('✅ Danke – Lebenszeichen bestätigt') %></h1>
+    <p class="muted"><%= t('Der Totmannschalter wurde zurückgesetzt. Es passiert nichts. Du kannst dieses Fenster schließen.') %></p>
   <% } %>
 </div>

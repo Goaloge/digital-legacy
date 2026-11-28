@@ -11,6 +11,7 @@ import { config, isProd } from './config.js';
 import './db.js'; // initialisiert die Datenbank
 import { startScheduler } from './deadman.js';
 import { getSetting } from './settings.js';
+import { currentLang, t } from './i18n.js';
 import { registerAuthRoutes } from './routes/auth.js';
 import { registerAppRoutes } from './routes/app.js';
 import { registerReleaseRoutes } from './routes/release.js';
@@ -41,9 +42,15 @@ await app.register(fstatic, {
   prefix: '/public/',
 });
 
-// Bezeichnung (brand) in jede Ansicht geben.
+// Bezeichnung (brand), Sprache und Übersetzungsfunktion in jede Ansicht geben.
 app.addHook('preHandler', async (_req, reply) => {
-  reply.locals = { ...(reply.locals ?? {}), brand: getSetting('brand_name') };
+  const lang = currentLang();
+  reply.locals = {
+    ...(reply.locals ?? {}),
+    brand: getSetting('brand_name'),
+    lang,
+    t: (s: string, vars?: Record<string, string | number>) => t(lang, s, vars),
+  };
 });
 
 await app.register(registerAuthRoutes);
